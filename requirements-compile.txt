@@ -1,0 +1,6 @@
+# tools/xmdpu (OpenIPC/openxiongmai): the compiler, the bit-exact simulator,
+# and the FP32 reference it is checked against.
+numpy==2.4.6
+onnx==1.23.2
+onnxruntime==1.31.0
+pillow==13.0.0

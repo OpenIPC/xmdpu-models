@@ -1,0 +1,2 @@
+# The compiler: OpenIPC/openxiongmai's tools/xmdpu, at this commit.
+https://github.com/OpenIPC/openxiongmai.git  80697f2
