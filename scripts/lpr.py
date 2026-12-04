@@ -2,9 +2,9 @@
 # majestic does on the camera, for calibrating the models
 # and checking them here. Python 3.11 (the export side), numpy, opencv, PIL.
 #
-# The same file as OpenIPC/svpnpu-models' and sgsnpu-models', whose cameras
-# give the spotter NV12; here it is NV21 (lpr_raw.py makes the windows from
-# the RGB ones lpr_cal.py writes), and half() and nv12_to_rgb() are theirs.
+# The same file as OpenIPC/xmnpu-models'. On the XM530V200 the spotter takes
+# B, G, R planes, which the runtime converts from the camera's NV12; the
+# windows lpr_cal.py writes are taken as they are (lpr.sh, lpr_eval.py).
 #
 # The pipeline: a picture (BT.709 full range) -> lpr_spotter (plates as oriented boxes) -> the plate's bounding box
 # cut out at 130x70 and turned from BT.709 to BT.601 -> lpr_stn (20 thin-plate

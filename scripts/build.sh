@@ -23,6 +23,8 @@ bash "$src/scripts/fetch.sh" "$src/sources.txt" "$cache"
 # The pictures, from the archive just checked, every build: an extraction
 # or picture directory left from an earlier one is never trusted.
 pics=$(mktemp -d "$cache/coco128.XXXXXX")
+# gone however the build ends, a failed gate included
+trap 'rm -rf "${pics:?}"' EXIT
 unzip -qo -d "$pics" "$cache/coco128.zip"
 rm -rf "${out:?}/images"
 mkdir -p "$out/images/cal" "$out/images/eval"
@@ -56,6 +58,5 @@ cat "$out/eval.md"
 
 # The licence-plate networks, calibrated on plates pasted into coco128.
 bash "$src/scripts/lpr.sh" "$xmdpu" "$out" "$cache" "$pics/coco128/images/train2017"
-rm -rf "${pics:?}"
 
 cd "$out" && sha256sum ./*.dpu lpr_stn_head.bin lpr_dec.bin | sed 's# \./# #' > SHA256SUMS && cat SHA256SUMS
