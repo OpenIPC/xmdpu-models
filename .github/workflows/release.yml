@@ -21,7 +21,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-22.04
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
 
@@ -42,6 +42,9 @@ jobs:
           path: |
             out/*.dpu
             out/eval.md
+            out/lpr_stn_head.bin
+            out/lpr_dec.bin
+            out/lpr_eval.md
           retention-days: 3
 
   # The presets' operating points: each model's int8 detections on all of COCO
@@ -133,7 +136,8 @@ jobs:
             { echo "### $name"; echo; cat out/$name.points.md; echo; } >> out/points.md
           done
           python3 scripts/manifest.py out
-          cd out && sha256sum ./*.dpu ./*.json | sed 's# \./# #' > SHA256SUMS && cat SHA256SUMS
+          cd out && sha256sum ./*.dpu ./*.json lpr_stn_head.bin lpr_dec.bin |
+            sed 's# \./# #' > SHA256SUMS && cat SHA256SUMS
 
       - name: Publish
         env:
@@ -148,10 +152,15 @@ jobs:
             echo
             cat out/eval.md
             echo
+            echo "The licence-plate networks, int8 (simulated) against FP32 on synthetic plates:"
+            echo
+            cat out/lpr_eval.md
+            echo
             echo "What each preset of majestic's object detection gets from these models"
             echo "(\`<model>.json\`, installed beside the model), int8 on COCO val2017:"
             echo
             cat out/points.md
           } > notes.md
           gh release create "$TAG" --target "${{ github.sha }}" --title "$TAG" \
-            --notes-file notes.md out/*.dpu out/*.json out/SHA256SUMS out/eval.md out/points.md
+            --notes-file notes.md out/*.dpu out/*.json out/lpr_stn_head.bin out/lpr_dec.bin \
+            out/SHA256SUMS out/eval.md out/points.md out/lpr_eval.md
