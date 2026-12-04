@@ -20,7 +20,7 @@ jobs:
           python-version: "3.12"
 
       - name: Dependencies
-        run: pip install -q -r requirements-export.txt -r requirements-compile.txt
+        run: pip install -q -c constraints.txt -r requirements-export.txt -r requirements-compile.txt
 
       - name: Build
         run: bash scripts/build.sh out

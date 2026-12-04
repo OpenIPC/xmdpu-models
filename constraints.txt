@@ -1,0 +1,51 @@
+# Every package the build installs, at the version it was resolved to with
+# Python 3.12 (the workflows'), so a rebuild of a commit gets the same
+# environment: pip install -c constraints.txt -r requirements-export.txt
+# -r requirements-compile.txt. Regenerate after changing a requirement.
+anyio==4.16.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+contourpy==1.4.0
+cycler==0.12.1
+filelock==4.3.2
+flatbuffers==25.12.19
+fonttools==4.69.1
+fsspec==2026.9.0
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.29.0
+idna==3.21
+jinja2==3.1.6
+kiwisolver==1.5.1
+markupsafe==3.0.4
+matplotlib==3.11.2
+ml-dtypes==0.7.0
+mpmath==1.3.0
+networkx==3.7
+numpy==2.4.6
+nvidia-ml-py==13.615.71
+onnx==1.23.2
+onnxruntime==1.31.0
+onnxsim==0.8.1
+opencv-python==5.1.0.95
+opencv-python-headless==5.0.0.93
+packaging==26.4
+pillow==13.0.0
+polars==2.2.0
+polars-runtime-32==2.2.0
+protobuf==7.36.2
+psutil==7.2.2
+pyparsing==3.3.3
+python-dateutil==4.0.0
+pyyaml==6.0.4
+requests==2.34.2
+setuptools==84.2.1
+sympy==1.14.0
+torch==2.14.1+cpu
+torchvision==0.29.1+cpu
+typing-extensions==4.16.0
+tzdata==2026.6
+ultralytics==8.4.174
+ultralytics-platform==0.1.132
+ultralytics-thop==2.2.5
+urllib3==2.8.0

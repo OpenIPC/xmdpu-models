@@ -4,8 +4,8 @@
 Puts each model's "model" block -- what it is, for a consumer that knows only
 the output type: its name, revision, output type, labels or charset, input,
 uncertain range and files with their sha256 -- into <out>/<name>.json,
-creating the file for a model that has none (the licence-plate ones), and
-leaving every other key there as it was (a detector's classes and presets).
+creating the file for a model that has none, and leaving every other key
+there as it was (a detector's classes and presets).
 
 Run after the models and their operating points are in <out>, before
 SHA256SUMS is written. Running it twice gives the same files.

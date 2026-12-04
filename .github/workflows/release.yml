@@ -30,7 +30,7 @@ jobs:
           python-version: "3.12"
 
       - name: Dependencies
-        run: pip install -q -r requirements-export.txt -r requirements-compile.txt
+        run: pip install -q -c constraints.txt -r requirements-export.txt -r requirements-compile.txt
 
       - name: Build
         run: bash scripts/build.sh out
@@ -63,7 +63,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install -q -r requirements-compile.txt
+      - run: pip install -q -c constraints.txt -r requirements-compile.txt
 
       - uses: actions/cache@v4
         with:
@@ -103,7 +103,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install -q -r requirements-compile.txt
+      - run: pip install -q -c constraints.txt -r requirements-compile.txt
 
       - uses: actions/download-artifact@v4
         with:

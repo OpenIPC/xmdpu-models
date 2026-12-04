@@ -16,10 +16,11 @@ from ultralytics import YOLO
 from ultralytics.nn.modules import block
 
 
-# C2f splits cv1's output in two. As ONNX Slice, TVM 0.7's frontend mis-sizes
-# it; as Split, XMTVMC's quantizer cannot rescale the Concat it feeds. With BN
-# folded into cv1 (model.fuse()), the two halves are just two 1x1 convolutions
-# with half the weights each.
+# C2f splits cv1's output in two, as an ONNX Split or Slice, which
+# tools/xmdpu does not take (the accelerator has no such layer). With BN folded
+# into cv1 (model.fuse()), the two halves are just two 1x1 convolutions with
+# half the weights each, which it does. (OpenIPC/xmnpu-models exports the
+# same way, for its own compiler's reasons.)
 def _c2f_forward(self, x):
     w, b, c = self.cv1.conv.weight, self.cv1.conv.bias, self.c
     y = [self.cv1.act(F.conv2d(x, w[:c], b[:c])),

@@ -60,7 +60,7 @@ val2017, grouped as majestic groups them, the balanced preset's F1:
 ## Building
 
 ```
-pip install -r requirements-export.txt -r requirements-compile.txt
+pip install -c constraints.txt -r requirements-export.txt -r requirements-compile.txt
 bash scripts/build.sh out
 ```
 

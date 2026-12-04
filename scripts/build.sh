@@ -15,17 +15,27 @@ set -euo pipefail
 src=$(cd "$(dirname "$0")/.." && pwd)
 out=$(readlink -f "${1:-$src/out}")
 cache=$src/.cache
-mkdir -p "$cache" "$out/onnx" "$out/images/cal" "$out/images/eval"
+mkdir -p "$cache" "$out/onnx"
 
 bash "$src/scripts/fetch.sh" "$src/sources.txt" "$cache"
-[ -d "$cache/coco128" ] || unzip -qo -d "$cache" "$cache/coco128.zip"
+# The pictures, from the archive just checked, every build: an extraction
+# or picture directory left from an earlier one is never trusted.
+pics=$(mktemp -d "$cache/coco128.XXXXXX")
+unzip -qo -d "$pics" "$cache/coco128.zip"
+rm -rf "${out:?}/images"
+mkdir -p "$out/images/cal" "$out/images/eval"
 grep -v '^#' "$src/images.txt" | while read -r set id _; do
-	[ -n "$set" ] && cp "$cache/coco128/images/train2017/$id.jpg" "$out/images/$set/"
+	if [ -n "$set" ]; then
+		cp "$pics/coco128/images/train2017/$id.jpg" "$out/images/$set/"
+	fi
 done
+rm -rf "${pics:?}"
 
 grep -v '^#' "$src/models.txt" | while read -r name weights h w keep _groups _flags; do
-	[ -n "$name" ] && python3 "$src/scripts/export.py" "$cache/$weights" "$h" "$w" \
-		"$keep" "$out/onnx/$name.onnx"
+	if [ -n "$name" ]; then
+		python3 "$src/scripts/export.py" "$cache/$weights" "$h" "$w" \
+			"$keep" "$out/onnx/$name.onnx"
+	fi
 done
 
 xmdpu=$(bash "$src/scripts/xmdpu.sh" "$cache")

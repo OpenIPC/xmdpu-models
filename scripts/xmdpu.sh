@@ -8,6 +8,7 @@ read -r url ref < <(grep -v '^#' "$src/openxiongmai.txt")
 oxm=$1/openxiongmai
 mkdir -p "$1"
 [ -d "$oxm/.git" ] || git clone -q "$url" "$oxm"
-git -C "$oxm" fetch -q origin
+# by the commit itself, which GitHub serves whatever branch holds it
+git -C "$oxm" fetch -q origin "$ref"
 git -C "$oxm" checkout -q --detach "$ref"
 echo "$oxm/tools/xmdpu"
