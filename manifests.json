@@ -1,0 +1,15 @@
+{
+  "_": "What each model is, for anything that has to handle its outputs without knowing it: scripts/manifest.py puts each entry into <name>.json as its \"model\" block, with the sha256 of the files. output is one of boxes, quads, text, classes, mask. labels are the model's own output channels, in order. uncertain is the score range a result is doubtful in; for a detector with presets it is from catchEverything's threshold to fewerFalseAlarms', per label. rev goes up whenever a file of the model changes. input format bgr: three u8 planes, B, G and R, the picture stretched to w x h.",
+  "yolov8n": {
+    "rev": 1,
+    "output": "boxes",
+    "labels": ["person", "bicycle", "car", "motorcycle", "bus", "truck", "cat", "dog"],
+    "input": {
+      "w": 640,
+      "h": 384,
+      "format": "bgr"
+    },
+    "uncertain": "presets",
+    "files": ["yolov8n.dpu"]
+  }
+}

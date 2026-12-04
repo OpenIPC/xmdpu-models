@@ -1,0 +1,16 @@
+# One model per line, built by scripts/build.sh and published by the release
+# workflow as <name>.dpu, for the XM530V200's CNN accelerator.
+#
+# name     weights               H    W    classes kept, as the checkpoint numbers
+#                                          them, in class-channel order; and what
+#                                          each kept channel is to majestic --
+#                                          human, vehicle, animal or other -- which
+#                                          is <model>.json's "classes" and how the
+#                                          operating points group COCO's boxes;
+#                                          then compile.py's flags (comma-separated)
+#
+# yolov8n is OpenIPC/xmnpu-models' LeakyReLU fine-tune (release
+# yolov8n-lrelu-c8-v1, 45.6 COCO val2017 mAP50-95 over its eight classes):
+# the accelerator runs LeakyReLU as a table layer. The class logits get fixed
+# point 3 (+-16): only those near the threshold matter.
+yolov8n    yolov8n-lrelu-c8.pt   384  640  0,1,2,3,4,5,6,7  human,vehicle,vehicle,vehicle,vehicle,vehicle,animal,animal  --fl=p0c=3,--fl=p1c=3,--fl=p2c=3

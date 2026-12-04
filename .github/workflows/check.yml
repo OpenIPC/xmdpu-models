@@ -1,0 +1,29 @@
+# The build as a release runs it (scripts/build.sh): export, the compiler at
+# its pinned commit, compile, and eval.md against FP32. Fails on any picture
+# whose detections differ or any accumulator past int16.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dependencies
+        run: pip install -q -c constraints.txt -r requirements-export.txt -r requirements-compile.txt
+
+      - name: Build
+        run: bash scripts/build.sh out
+
+      - name: eval.md
+        run: cat out/eval.md >> "$GITHUB_STEP_SUMMARY"

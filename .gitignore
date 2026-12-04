@@ -1,0 +1,4 @@
+.cache/
+out/
+coco/
+__pycache__/
