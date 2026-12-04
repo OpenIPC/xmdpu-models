@@ -1,3 +1,3 @@
 # The compiler: OpenIPC/openxiongmai's tools/xmdpu, at this commit (the full
 # SHA: it is fetched by it).
-https://github.com/OpenIPC/openxiongmai.git  28b7c9250d315d4668f861eda1b566f213fbe13e
+https://github.com/OpenIPC/openxiongmai.git  cf53115c31ad8228d81446ff85704dae93b05509
