@@ -1,6 +1,7 @@
 # The build as a release runs it (scripts/build.sh): export, the compiler at
-# its pinned commit, compile, and eval.md against FP32. Fails on any picture
-# whose detections differ or any accumulator past int16.
+# its pinned commit, compile, and eval.md and lpr_eval.md against FP32. Fails
+# on any picture whose detections differ, any accumulator past int16, or the
+# plate networks under their gate.
 name: check
 
 on:
@@ -11,7 +12,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
 
@@ -25,5 +26,5 @@ jobs:
       - name: Build
         run: bash scripts/build.sh out
 
-      - name: eval.md
-        run: cat out/eval.md >> "$GITHUB_STEP_SUMMARY"
+      - name: eval.md, lpr_eval.md
+        run: cat out/eval.md out/lpr_eval.md >> "$GITHUB_STEP_SUMMARY"
