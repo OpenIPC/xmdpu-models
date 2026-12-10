@@ -23,8 +23,8 @@
       "yolov8n.dpu"
     ]
   },
-  "lpr_spotter": {
-    "rev": 1,
+  "lpr-spotter-v13b": {
+    "rev": 2,
     "output": "quads",
     "labels": [
       "plate"
@@ -39,11 +39,11 @@
       0.55
     ],
     "files": [
-      "lpr_spotter.dpu"
+      "lpr-spotter-v13b.dpu"
     ]
   },
-  "lpr_recognizer": {
-    "rev": 1,
+  "lpr-world-v2": {
+    "rev": 2,
     "output": "text",
     "charset": [
       "0",
@@ -84,7 +84,58 @@
       "Щ",
       "Э",
       "Ю",
-      "Я"
+      "Я",
+      "D",
+      "F",
+      "G",
+      "J",
+      "L",
+      "N",
+      "Q",
+      "R",
+      "S",
+      "U",
+      "V",
+      "W",
+      "Z",
+      "皖",
+      "沪",
+      "津",
+      "渝",
+      "冀",
+      "晋",
+      "蒙",
+      "辽",
+      "吉",
+      "黑",
+      "苏",
+      "浙",
+      "京",
+      "闽",
+      "赣",
+      "鲁",
+      "豫",
+      "鄂",
+      "湘",
+      "粤",
+      "桂",
+      "琼",
+      "川",
+      "贵",
+      "云",
+      "藏",
+      "陕",
+      "甘",
+      "青",
+      "宁",
+      "新",
+      "警",
+      "学",
+      "挂",
+      "港",
+      "澳",
+      "使",
+      "领"
     ],
     "input": {
       "w": 130,
@@ -96,10 +147,11 @@
       0.9
     ],
     "files": [
-      "lpr_stn.dpu",
-      "lpr_stn_head.bin",
-      "lpr_rec.dpu",
-      "lpr_dec.bin"
+      "lpr-world-v2-stn.dpu",
+      "lpr-world-v2-stn_head.bin",
+      "lpr-world-v2-rec.dpu",
+      "lpr-world-v2-dec.bin",
+      "lpr-world-v2-region.bin"
     ]
   }
 }

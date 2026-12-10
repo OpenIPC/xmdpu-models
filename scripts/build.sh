@@ -59,4 +59,4 @@ cat "$out/eval.md"
 # The licence-plate networks, calibrated on plates pasted into coco128.
 bash "$src/scripts/lpr.sh" "$xmdpu" "$out" "$cache" "$pics/coco128/images/train2017"
 
-cd "$out" && sha256sum ./*.dpu lpr_stn_head.bin lpr_dec.bin | sed 's# \./# #' > SHA256SUMS && cat SHA256SUMS
+cd "$out" && sha256sum ./*.dpu ./lpr-*.bin | sed 's# \./# #' > SHA256SUMS && cat SHA256SUMS
