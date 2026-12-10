@@ -13,6 +13,7 @@
 import glob
 import json
 import os
+import re
 import sys
 
 NETS = ("spotter", "stn", "rec")
@@ -22,6 +23,11 @@ def manifest(path):
     m = json.load(open(path, encoding="utf-8"))
     if not {"name", "files"} <= m.keys() or not {*NETS, "decoder"} <= m["files"].keys():
         raise SystemExit(f"{path}: not a plate model's manifest (name, files)")
+    # every name is a file in the set's directory, as majestic reads them
+    # (lpr_model_name_ok): no path, nothing that leaves the directory
+    for v in [m["name"], *m["files"].values()]:
+        if not isinstance(v, str) or not re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9._-]*", v) or ".." in v:
+            raise SystemExit(f"{path}: {v!r} is not a name a file in the set's directory has")
     return m
 
 
