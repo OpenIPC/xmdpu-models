@@ -5,8 +5,7 @@
 # which the XM530V200 computes bit for bit, through the steps the camera
 # takes: the spotter on the window's B, G, R planes, the STN on the crop's
 # Y, U, V planes with its head in float (lpr_stn_head.bin), the recognizer
-# on each 32-row half of the rectified crop, the halves joined, the decoder
-# in float. The FP32 side is the original networks in onnxruntime on the
+# once on the rectified crop, its streams joined, the decoder in float. The FP32 side is the original networks in onnxruntime on the
 # same pixels.
 #
 # The gate is OpenIPC/xmnpu-models' (its lpr_eval.py, which explains each
@@ -102,9 +101,11 @@ for k, i in enumerate(ids):
     t_fp = dec(feat[0, :, 0, :].T, proj[0, :, 0, :].T)
     rq = qhead(qstn(crop, [0, 1, 2])[0])
     rect = lpr.rectify(crop, G, rq.astype(np.float32))
-    halves = [qrec(rect[32 * h:32 * (h + 1)], [0, 1, 2]) for h in (0, 1)]
-    qf = np.concatenate([h[0] for h in halves], 2)[:, 0, :].T
-    qp = np.concatenate([h[1] for h in halves], 2)[:, 0, :].T
+    # the recognizer once, its streams (feat<k>, proj<k>) joined as the
+    # camera joins them
+    h = qrec(rect, [0, 1, 2])
+    qf = np.concatenate(h[0::2], 2)[:, 0, :].T
+    qp = np.concatenate(h[1::2], 2)[:, 0, :].T
     t_q = dec(qf, qp)
     same_text += t_fp == t_q
     fp_ok += t_fp == truth[k]

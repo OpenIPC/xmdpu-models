@@ -42,8 +42,8 @@ jobs:
           path: |
             out/*.dpu
             out/eval.md
-            out/lpr_stn_head.bin
-            out/lpr_dec.bin
+            out/lpr-*.bin
+            out/lpr-*.json
             out/lpr_eval.md
           retention-days: 3
 
@@ -136,7 +136,7 @@ jobs:
             { echo "### $name"; echo; cat out/$name.points.md; echo; } >> out/points.md
           done
           python3 scripts/manifest.py out
-          cd out && sha256sum ./*.dpu ./*.json lpr_stn_head.bin lpr_dec.bin |
+          cd out && sha256sum ./*.dpu ./*.json ./lpr-*.bin |
             sed 's# \./# #' > SHA256SUMS && cat SHA256SUMS
 
       - name: Publish
@@ -162,5 +162,5 @@ jobs:
             cat out/points.md
           } > notes.md
           gh release create "$TAG" --target "${{ github.sha }}" --title "$TAG" \
-            --notes-file notes.md out/*.dpu out/*.json out/lpr_stn_head.bin out/lpr_dec.bin \
+            --notes-file notes.md out/*.dpu out/*.json out/lpr-*.bin \
             out/SHA256SUMS out/eval.md out/points.md out/lpr_eval.md

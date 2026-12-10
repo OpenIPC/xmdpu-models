@@ -64,6 +64,10 @@ def main():
             raise SystemExit(f"{name}: {', '.join(missing)} not in {out}")
         path = out / f"{name}.json"
         doc = json.loads(path.read_text()) if path.is_file() else {}
+        # a plate model's .json is its own manifest (lpr_set.py): the model
+        # block goes into it, and the alphabet there and here are one list
+        if "chars" in doc and m.get("charset") != doc["chars"]:
+            raise SystemExit(f"{name}: charset in manifests.json is not {path.name}'s chars")
         block = {"name": name, "rev": m["rev"], "output": m["output"]}
         for k in ("labels", "charset", "input"):
             if k in m:
